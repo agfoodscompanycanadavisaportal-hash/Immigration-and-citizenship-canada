@@ -1,0 +1,23 @@
+[
+    {
+        "client_id": "GC-CAN-2026-E2B1",
+        "identifiers": {
+            "uci": "",
+            "application_id": "",
+            "passport_number": "",
+            "tracking_id": ""
+        },
+        "profile": {
+            "given_names": "",
+            "last_name": "",
+            "dob": "",
+            "nationality": "",
+            "email": "saifulislamzakaria0@gmail.com"
+        },
+        "account": {
+            "username": "mdsaifulislamzakariya0",
+            "created_at": "2026-05-19T21:20:11+00:00",
+            "status": "ACTIVE"
+        }
+    }
+]

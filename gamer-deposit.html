@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Balance - Thailand Lottery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Inter:wght@400;600;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    <style>
+        .deposit-body { background-color: #f8fafc; padding: 40px 20px; min-height: 80vh; }
+        .deposit-container { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; border-top: 5px solid var(--primary-emerald); }
+        .dep-header { background: var(--primary-emerald); color: white; padding: 30px; text-align: center; }
+        .dep-header h2 { margin: 0 0 10px; font-family: 'Merriweather', serif; font-size: 2rem; }
+        .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; padding: 30px; background: #f1f5f9; }
+        .method-card { background: white; border: 2px solid #e2e8f0; border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .method-card:hover, .method-card.active { border-color: var(--accent-gold); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); transform: translateY(-3px); }
+        .method-title { font-weight: 800; font-size: 1.2rem; margin-top: 10px; color: #334155; }
+        .m-bkash { color: #e2136e; } .m-nagad { color: #ed1c24; } .m-rocket { color: #8c1515; } .m-dbbl { color: #004d99; }
+        .payment-details { padding: 30px; display: none; }
+        .info-box { background: #f8fafc; border-left: 4px solid var(--primary-emerald); padding: 20px; border-radius: 8px; margin-bottom: 25px; }
+        .info-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ccc; padding: 10px 0; }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { font-weight: bold; color: #64748b; }
+        .info-value { font-family: 'Roboto Mono', monospace; font-size: 1.2rem; font-weight: 800; color: #0f172a; }
+        .btn-copy { background: var(--accent-gold); color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #334155; }
+        .form-group input { width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1.1rem; box-sizing: border-box; font-family: 'Roboto Mono', monospace; }
+        .form-group input:focus { outline: none; border-color: var(--primary-emerald); }
+        .btn-submit { background: var(--primary-emerald); color: white; width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1.2rem; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+        .back-link { display: block; text-align: center; margin-top: 20px; color: var(--primary-emerald); text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area"><img src="assets/img/logo.png" alt="Logo" class="logo-img"> <div class="logo-text"><h1>Government Lottery</h1><span>THAILAND LOTTERY OFFICE</span></div></div>
+            <nav><ul id="nav-menu"><li><a href="gamer-dashboard.html">> > BACK TO DASHBOARD < <</a></li></ul></nav>
+        </div>
+    </header>
+
+    <div class="deposit-body">
+        <div class="deposit-container">
+            <div class="dep-header">
+                <h2>Add Account Balance</h2>
+                <p>Select your payment method below</p>
+            </div>
+
+            <div class="method-grid">
+                <div class="method-card" onclick="selectMethod('bKash')"><div class="method-title m-bkash">bKash</div><small>Personal</small></div>
+                <div class="method-card" onclick="selectMethod('Nagad')"><div class="method-title m-nagad">Nagad</div><small>Personal</small></div>
+                <div class="method-card" onclick="selectMethod('Rocket')"><div class="method-title m-rocket">Rocket</div><small>Personal</small></div>
+                <div class="method-card" onclick="selectMethod('Bank')"><div class="method-title m-dbbl">Dutch Bangla</div><small>Bank Transfer</small></div>
+            </div>
+
+            <div id="payment-details" class="payment-details">
+                <h3 style="margin-top:0; color: #334155; border-bottom: 2px solid #eee; padding-bottom: 10px;">Payment Instructions</h3>
+                
+                <!-- Mobile Banking Info -->
+                <div id="info-mobile" class="info-box">
+                    <p style="margin-top:0; color: #ef4444; font-weight:bold;">1. Send Money to the number below:</p>
+                    <div class="info-row">
+                        <span class="info-label" id="lbl-method">Number:</span>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <span class="info-value" id="val-number"></span>
+                            <button class="btn-copy" onclick="copyText('val-number')">COPY</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Info -->
+                <div id="info-bank" class="info-box" style="display:none;">
+                    <p style="margin-top:0; color: #ef4444; font-weight:bold;">1. Transfer to this Bank Account:</p>
+                    <div class="info-row"><span class="info-label">Bank Name:</span><span class="info-value">DUTCH BANGLA BANK</span></div>
+                    <div class="info-row">
+                        <span class="info-label">Account No:</span>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <span class="info-value" id="val-acc">1281570395248</span>
+                            <button class="btn-copy" onclick="copyText('val-acc')">COPY</button>
+                        </div>
+                    </div>
+                    <div class="info-row"><span class="info-label">Account Name:</span><span class="info-value" style="font-size:1rem;">MST SALINA BEGUM</span></div>
+                    <div class="info-row"><span class="info-label">Branch:</span><span class="info-value" style="font-size:1rem;">SHIDDIRGANJ SUB-BRANCH</span></div>
+                </div>
+
+                <p style="color: #64748b; font-weight:bold;">2. Fill the form below to verify your payment:</p>
+                <form id="depositForm">
+                    <div class="form-group">
+                        <label>Amount Sent (BDT)</label>
+                        <input type="number" id="dep_amount" required placeholder="e.g. 5000">
+                    </div>
+                    <div class="form-group">
+                        <label id="lbl-proof">Sender Number (Last 4 Digits) / TrxID</label>
+                        <input type="text" id="dep_proof" required placeholder="e.g. 4631 or Transaction ID">
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnDep">Submit Request</button>
+                </form>
+            </div>
+            <a href="gamer-dashboard.html" class="back-link">Cancel & Return</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer><div class="container"><div class="copyright">&copy; 2026 Thailand Lottery Office.</div></div></footer>
+
+    <script>
+        let session = JSON.parse(sessionStorage.getItem('gamer_session'));
+        if(!session) window.location.href = 'gamer-login.html';
+
+        let selectedMethod = '';
+
+        function selectMethod(method) {
+            selectedMethod = method;
+            document.querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('payment-details').style.display = 'block';
+
+            if(method === 'Bank') {
+                document.getElementById('info-mobile').style.display = 'none';
+                document.getElementById('info-bank').style.display = 'block';
+                document.getElementById('lbl-proof').innerText = "Transaction ID / Receipt No";
+            } else {
+                document.getElementById('info-mobile').style.display = 'block';
+                document.getElementById('info-bank').style.display = 'none';
+                document.getElementById('lbl-method').innerText = method + " Personal:";
+                
+                if(method === 'bKash') document.getElementById('val-number').innerText = '0130984631';
+                else if(method === 'Nagad') document.getElementById('val-number').innerText = '01301984631';
+                else if(method === 'Rocket') document.getElementById('val-number').innerText = '01301984631';
+                
+                document.getElementById('lbl-proof').innerText = "Sender Number (Last 4 Digits)";
+            }
+        }
+
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            alert("Copied: " + text);
+        }
+
+        document.getElementById('depositForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnDep'); btn.innerText = "SUBMITTING..."; btn.disabled = true;
+            const payload = { user_id: session.id, method: selectedMethod, amount: document.getElementById('dep_amount').value, proof: document.getElementById('dep_proof').value };
+            try {
+                const res = await fetch('api/user_api.php?action=submit_deposit', { method: 'POST', body: JSON.stringify(payload) });
+                const result = await res.json();
+                alert(result.message);
+                if(result.status === 'success') window.location.href = 'gamer-dashboard.html';
+            } catch(e) { alert("Server Error!"); }
+            btn.innerText = "Submit Request"; btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

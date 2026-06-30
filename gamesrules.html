@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games Rules - Thailand Lottery Office</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- CSS (Version 5.1) -->
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    
+    <style>
+        .rules-wrapper {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .rule-section {
+            margin-bottom: 2.5rem;
+            text-align: justify;
+        }
+
+        .rule-title {
+            color: var(--primary-emerald);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rule-icon {
+            background: var(--accent-gold);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .rule-content p {
+            margin-bottom: 1rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Prize Table */
+        .prize-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .prize-table th, .prize-table td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: left;
+        }
+        .prize-table th {
+            background: var(--primary-emerald);
+            color: #fff;
+            font-weight: 600;
+        }
+        .prize-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .prize-amount {
+            font-weight: bold;
+            color: var(--primary-emerald);
+            font-family: var(--font-mono);
+        }
+
+        /* Important Alert */
+        .alert-box {
+            background: #fff8e1;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="logo-img"> 
+                <div class="logo-text">
+                    <h1>Government Lottery</h1>
+                    <span>THAILAND LOTTERY OFFICE</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. SCROLLING NOTICE -->
+    <div class="news-ticker-wrap">
+        <div class="ticker-title">NOTICE</div>
+        <div class="ticker-content" id="news-ticker-content">Welcome to Thailand Lottery Office. Please review the official game rules and prize structure below.</div>
+    </div>
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="container page-content">
+        
+        <div class="section-title">
+            <h2>Official Games Rules</h2>
+            <p>Regulations, draw procedures, and prize allocation structure.</p>
+        </div>
+
+        <div class="rules-wrapper">
+            
+            <!-- Rule 1 -->
+            <div class="rule-section">
+                <div class="rule-title">
+                    <span class="rule-icon">1</span>
+                    <h3>General Participation</h3>
+                </div>
+                <div class="rule-content">
+                    <p>Participation in the Thailand Government Lottery is open to individuals aged 20 years and above. Tickets must be purchased from authorized retailers or official digital platforms. Employees of the GLO and their immediate family members involved in the draw process are strictly prohibited from participating.</p>
+                </div>
+            </div>
+
+            <!-- Rule 2 -->
+            <div class="rule-section">
+                <div class="rule-title">
+                    <span class="rule-icon">2</span>
+                    <h3>Draw Schedule</h3>
+                </div>
+                <div class="rule-content">
+                    <p>The official lottery draw takes place twice a month:</p>
+                    <ul style="padding-left: 20px; list-style: disc; margin-bottom: 10px; color: #555;">
+                        <li><strong>1st of every month</strong></li>
+                        <li><strong>16th of every month</strong></li>
+                    </ul>
+                    <p>In cases where the draw date falls on a public holiday, the GLO may announce an alternative date in advance. The draw is conducted publicly and broadcast live to ensure transparency.</p>
+                </div>
+            </div>
+
+            <!-- Rule 3 -->
+            <div class="rule-section">
+                <div class="rule-title">
+                    <span class="rule-icon">3</span>
+                    <h3>Prize Structure</h3>
+                </div>
+                <div class="rule-content">
+                    <p>There are several prize categories based on the 6-digit number printed on the ticket. Below is the standard prize structure per ticket:</p>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="prize-table">
+                            <thead>
+                                <tr>
+                                    <th>Prize Category</th>
+                                    <th>Condition</th>
+                                    <th>Prize Amount (THB)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1st Prize</td>
+                                    <td>Match all 6 digits</td>
+                                    <td class="prize-amount">6,000,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Nearby 1st Prize</td>
+                                    <td>Match 6 digits ±1 (One up/down)</td>
+                                    <td class="prize-amount">100,000</td>
+                                </tr>
+                                <tr>
+                                    <td>2nd Prize</td>
+                                    <td>Match 6 digits (5 winners)</td>
+                                    <td class="prize-amount">200,000</td>
+                                </tr>
+                                <tr>
+                                    <td>3-Digit Prefix</td>
+                                    <td>Match first 3 digits (2 winners)</td>
+                                    <td class="prize-amount">4,000</td>
+                                </tr>
+                                <tr>
+                                    <td>3-Digit Suffix</td>
+                                    <td>Match last 3 digits (2 winners)</td>
+                                    <td class="prize-amount">4,000</td>
+                                </tr>
+                                <tr>
+                                    <td>2-Digit Suffix</td>
+                                    <td>Match last 2 digits</td>
+                                    <td class="prize-amount">2,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rule 4 -->
+            <div class="rule-section">
+                <div class="rule-title">
+                    <span class="rule-icon">4</span>
+                    <h3>Claiming Prizes</h3>
+                </div>
+                <div class="rule-content">
+                    <p>Winners must claim their prizes within two (2) years from the draw date. The following rules apply:</p>
+                    <p>1. Prizes under 20,000 THB can be claimed at authorized retail outlets.<br>
+                       2. Prizes exceeding 20,000 THB must be claimed at the GLO Headquarters in Nonthaburi.<br>
+                       3. A valid ID card or passport is required for verification.</p>
+                    
+                    <div class="alert-box">
+                        <strong>Tax Deduction:</strong> Winners are subject to a withholding tax of 0.5% for Government Lottery tickets and 1% for Charity Lottery tickets.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 4. FLOATING SUPPORT -->
+    <div class="floating-support">
+        <a href="https://wa.me/message/6VIXRIHCRFVBP1" target="_blank" class="support-btn" data-label="WhatsApp" style="background: #25D366;"><img src="assets/img/whatsapp.png" alt="WA" onerror="this.style.display='none';this.parentNode.innerText='WA'"></a>
+        <a href="https://s.imoim.net/p2Sz4S" target="_blank" class="support-btn" data-label="IMO" style="background: #0088cc;"><img src="assets/img/imo.png" alt="IMO" onerror="this.style.display='none';this.parentNode.innerText='IMO'"></a>
+    </div>
+
+   <!-- 5. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>THAILAND LOTTERY OFFICE ADDRESS</h4>
+                    <p style="font-size: 0.9rem; color: #ccc;">359 Nonthaburi Road, Tha Sai,<br>Mueang Nonthaburi District,<br>Nonthaburi 11000, Thailand.</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem; color: var(--accent-gold);">Open: Mon-Fri (07:30 - 15:30)</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL & POLICY</h4>
+                    <ul>
+                         <li><a href="terms.html">> > TEMS & CONDITION < <</a></li>
+                    <li><a href="gamesrules.html">> > GAMES RULES < <</a></li>
+                    <li><a href="privacy.html">> > PRIVACY POLICY < <</a></li>
+                    <li><a href="about.html">> > ABOUT US < <</a></li>
+                    <li><a href="manual.html">> > USER GUIDE < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CENTERED FOOTER PAYMENT BUTTON -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #444;">
+                <a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment" style="padding: 12px 30px; font-size: 1rem;">
+                    Payment My Vat
+                </a>
+            </div>
+
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js?v=5.1"></script>
+    <script src="assets/js/live-fetch.js?v=5.1"></script>
+    <script>function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }</script>
+</body>
+</html>

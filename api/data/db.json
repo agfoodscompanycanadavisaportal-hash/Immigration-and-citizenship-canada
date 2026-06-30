@@ -1,0 +1,404 @@
+{
+    "visa_records": [
+        {
+            "id": "visa-1",
+            "full_name": "John Doe",
+            "passport_number": "L12345678",
+            "dob": "1985-05-20",
+            "app_number": "V123456789",
+            "visa_type": "Work Permit",
+            "uci": "1234-5678",
+            "status": "Approved",
+            "issue_date": "2026-01-20",
+            "expiry_date": "2028-01-20",
+            "created_at": "2026-04-16T03:00:00Z"
+        },
+        {
+            "id": "visa-2",
+            "full_name": "Jane Smith",
+            "passport_number": "M87654321",
+            "dob": "1990-11-12",
+            "app_number": "V987654321",
+            "visa_type": "Study Permit",
+            "uci": "8765-4321",
+            "status": "Approved",
+            "issue_date": "2026-02-15",
+            "expiry_date": "2027-08-31",
+            "created_at": "2026-04-16T03:00:00Z"
+        },
+        {
+            "app_number": "V123456789",
+            "uci": "UCI123456789",
+            "lmia_number": "LMIA123456789",
+            "full_name": "FAHIM RAZ CHOWDHORY",
+            "employer_name": "FAHIM RAZ",
+            "dob": "2000-01-01",
+            "passport_number": "A1234567",
+            "visa_type": "Work Permit",
+            "status": "Approved",
+            "issue_date": "2026-01-01",
+            "expiry_date": "2030-01-01",
+            "remarks": "N\/A",
+            "id": "visa_6a0c2f2e622d4",
+            "created_at": "2026-05-19 09:36:46",
+            "documents": [
+                {
+                    "id": "doc_6a0c2f2e622c8",
+                    "label": "JOB OFFERS",
+                    "filename": "1779183406_0_PCL_Offer_PCL-6A70DA-5023.pdf",
+                    "url": "\/api\/uploads\/visa_records\/1779183406_0_PCL_Offer_PCL-6A70DA-5023.pdf",
+                    "uploaded_at": "2026-05-19 09:36:46"
+                }
+            ]
+        }
+    ],
+    "application_documents": [],
+    "application_steps": [],
+    "applications": [],
+    "companies": [
+        {
+            "id": "comp-1",
+            "name": "Shopify Inc.",
+            "abn_number": "123456789",
+            "address": "151 O'Connor Street, Ground Floor",
+            "city": "Ottawa",
+            "province": "Ontario",
+            "postal_code": "K2P 2L8",
+            "website": "https:\/\/www.shopify.com",
+            "industry": "E-commerce \/ Tech",
+            "is_verified": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "comp-2",
+            "name": "Royal Bank of Canada (RBC)",
+            "abn_number": "234567890",
+            "address": "200 Bay Street, Royal Bank Plaza",
+            "city": "Toronto",
+            "province": "Ontario",
+            "postal_code": "M5J 2J5",
+            "website": "https:\/\/www.rbc.com",
+            "industry": "Banking \/ Finance",
+            "is_verified": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "comp-3",
+            "name": "Loblaw Companies Limited",
+            "abn_number": "345678901",
+            "address": "1 President's Choice Circle",
+            "city": "Brampton",
+            "province": "Ontario",
+            "postal_code": "L6Y 5S5",
+            "website": "https:\/\/www.loblaw.ca",
+            "industry": "Retail \/ Pharmacy",
+            "is_verified": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "comp-4",
+            "name": "Air Canada",
+            "abn_number": "456789012",
+            "address": "7373 Côte-Vertu Blvd. West",
+            "city": "St. Laurent",
+            "province": "Quebec",
+            "postal_code": "H4Y 1H4",
+            "website": "https:\/\/www.aircanada.com",
+            "industry": "Aviation",
+            "is_verified": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "comp-5",
+            "name": "PCL Constructors Canada Inc.",
+            "abn_number": "567890123",
+            "address": "9915 56th Ave NW",
+            "city": "Edmonton",
+            "province": "Alberta",
+            "postal_code": "T6E 5L7",
+            "website": "https:\/\/www.pcl.com",
+            "industry": "Construction \/ Infrastructure",
+            "is_verified": true,
+            "created_at": "2026-04-16T02:55:00Z"
+        }
+    ],
+    "document_templates": [
+        {
+            "id": "tmpl-1",
+            "name": "IMM 0008 - Generic Application",
+            "category": "immigration",
+            "template_type": "visa_form",
+            "description": "Generic Application Form for Canada.",
+            "template_content": "Template content for IMM 0008...",
+            "is_active": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "tmpl-2",
+            "name": "IMM 5669 - Schedule A",
+            "category": "immigration",
+            "template_type": "visa_form",
+            "description": "Background \/ Declaration form.",
+            "template_content": "Template content for IMM 5669...",
+            "is_active": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "tmpl-3",
+            "name": "IMM 1294 - Study Permit",
+            "category": "temporary_residence",
+            "template_type": "visa_form",
+            "description": "Application for Study Permit made outside Canada.",
+            "template_content": "Template content for IMM 1294...",
+            "is_active": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "tmpl-4",
+            "name": "IMM 5406 - Family Information",
+            "category": "general",
+            "template_type": "visa_form",
+            "description": "Additional Family Information form.",
+            "template_content": "Template content for IMM 5406...",
+            "is_active": true,
+            "created_at": "2026-04-16T02:40:00Z"
+        }
+    ],
+    "eligibility_results": [],
+    "job_offer_letters": [
+        {
+            "company_id": "comp-5",
+            "client_name": "KAMIL AHMED",
+            "sponsorship_number": "PCL-TSSCA482",
+            "passport_number": "EL0995759",
+            "visa_type": "Work Permit",
+            "company_sponsorship_number": "567890123",
+            "position_title": "DRIVERS",
+            "issue_date": "2026-04-06",
+            "expiry_date": "2026-07-06",
+            "status": "Verified",
+            "confirmation_text": "PCL Construction Limited confirms that a valid Job Offer Letter has been issued to the applicant for employment consideration in Canada.\r\n\r\nPosition: Driver's \r\nEmployer: PCL Construction Limited\r\nWork Location: 9915 56th Ave. NW, Edmonton, AB T6E 5L7, Canada\r\nOffer Status: Confirmed and Approved\r\nVerification Reference: PCL-47D8C3-9829\r\n\r\nThis confirmation is issued for employment verification purposes only.",
+            "id": "jol-69fe81a290310",
+            "documents": [
+                {
+                    "id": "doc_69fe81a291722",
+                    "label": "JOB OFFERS PCL-LTD",
+                    "filename": "1778287010_0_PCL_Offer_PCL-A3CEB2-7559.pdf",
+                    "url": "\/api\/uploads\/job_offers\/1778287010_0_PCL_Offer_PCL-A3CEB2-7559.pdf",
+                    "uploaded_at": "2026-05-09 00:36:50"
+                }
+            ],
+            "created_at": "2026-05-09 00:36:50"
+        }
+    ],
+    "profiles": [
+        {
+            "id": "prof-1",
+            "user_id": "admin-1",
+            "first_name": "Admin",
+            "last_name": "User",
+            "email": "immicanadaupdate@gmail.com",
+            "created_at": "2026-04-16T02:30:00Z"
+        },
+        {
+            "id": "p_69fe8373a3a6b",
+            "user_id": "u_69fe8373978a9",
+            "email": "ovivai882@gmail.com",
+            "created_at": "2026-05-09 00:44:35"
+        },
+        {
+            "id": "p_69fe8495d6339",
+            "user_id": "u_69fe8495c9eb7",
+            "email": "sheakhkamal551@gmail.com",
+            "created_at": "2026-05-09 00:49:25"
+        },
+        {
+            "id": "p_6a0cd40bbe671",
+            "user_id": "u_6a0cd40bbe2b1",
+            "full_name": "",
+            "passport_number": "",
+            "uci_number": "",
+            "application_number": "",
+            "biometric_date": "",
+            "visa_granted_date": "",
+            "passport_submission_date": "",
+            "flight_date": "",
+            "work_permit_status": "Pending",
+            "lmia_status": "Pending",
+            "status_note": "",
+            "admin_notes": [],
+            "timeline": [],
+            "created_at": "2026-05-19 21:20:11"
+        }
+    ],
+    "user_roles": [
+        {
+            "id": "role-1",
+            "user_id": "admin-1",
+            "role": "admin",
+            "created_at": "2026-04-16T02:30:00Z"
+        }
+    ],
+    "visa_categories": [
+        {
+            "id": "cat-1",
+            "name": "Express Entry",
+            "category_type": "immigration",
+            "description": "The fastest way for skilled workers to immigrate to Canada.",
+            "fees": "$1,365 CAD",
+            "processing_time": "6 months",
+            "is_active": true,
+            "requirements": [
+                "Age",
+                "Education",
+                "Language skills",
+                "Work experience"
+            ],
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "cat-2",
+            "name": "Study Permit",
+            "category_type": "temporary_residence",
+            "description": "Permission to study at a designated learning institution (DLI) in Canada.",
+            "fees": "$150 CAD",
+            "processing_time": "7-12 weeks",
+            "is_active": true,
+            "requirements": [
+                "Acceptance Letter",
+                "Proof of Funds",
+                "Identity Docs"
+            ],
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "cat-3",
+            "name": "Work Permit",
+            "category_type": "temporary_residence",
+            "description": "General work authorization for foreign nationals.",
+            "fees": "$155 CAD",
+            "processing_time": "8-16 weeks",
+            "is_active": true,
+            "requirements": [
+                "Job Offer",
+                "LMIA (if required)",
+                "Experience Docs"
+            ],
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "cat-4",
+            "name": "Visitor Visa (TRV)",
+            "category_type": "temporary_residence",
+            "description": "For tourism, family visits, or short business trips.",
+            "fees": "$100 CAD",
+            "processing_time": "15-30 days",
+            "is_active": true,
+            "requirements": [
+                "Purpose of Visit",
+                "Financial Docs",
+                "Ties to Home Country"
+            ],
+            "created_at": "2026-04-16T02:40:00Z"
+        },
+        {
+            "id": "cat-5",
+            "name": "Family Sponsorship",
+            "category_type": "immigration",
+            "description": "Sponsor your spouse, partner, children, or other eligible relatives.",
+            "fees": "$1,080 CAD",
+            "processing_time": "12 months",
+            "is_active": true,
+            "requirements": [
+                "Sponsor Eligibility",
+                "Relationship Proof",
+                "Financial Support"
+            ],
+            "created_at": "2026-04-16T02:40:00Z"
+        }
+    ],
+    "site_settings": [
+        {
+            "id": "1",
+            "setting_key": "site_brand_name",
+            "setting_value": "Immigration Canada IRCC"
+        },
+        {
+            "id": "2",
+            "setting_key": "site_brand_sub_text",
+            "setting_value": "Immigration, Refugees and Citizenship"
+        },
+        {
+            "id": "3",
+            "setting_key": "site_logo_url",
+            "setting_value": "logo.png"
+        },
+        {
+            "id": "69ff363717365",
+            "setting_key": "admin_email",
+            "setting_value": "info@canadaircc.online"
+        },
+        {
+            "id": "69ff36371736a",
+            "setting_key": "contact_phone",
+            "setting_value": "+1 2345678954"
+        }
+    ],
+    "lmia_records": [
+        {
+            "app_number": "UCI123456789",
+            "uci": "",
+            "lmia_number": "LMIA123456789",
+            "full_name": "FAHIM RAZ CHOWDHORY",
+            "employer_name": "FAHIM RAZ",
+            "dob": "2000-05-05",
+            "passport_number": "A1234567",
+            "status": "In Progress",
+            "issue_date": "2024-05-05",
+            "expiry_date": "2030-05-05",
+            "remarks": "N\/A",
+            "id": "lmia_6a0c30bb6e84c",
+            "created_at": "2026-05-19 09:43:23",
+            "documents": [
+                {
+                    "id": "doc_6a0c30d3b260e",
+                    "label": "JOB OFFERS",
+                    "filename": "1779183827_0_PCL_Offer_PCL-D15A28-6434.pdf",
+                    "url": "\/api\/uploads\/lmia_records\/1779183827_0_PCL_Offer_PCL-D15A28-6434.pdf",
+                    "uploaded_at": "2026-05-19 09:43:47"
+                },
+                {
+                    "id": "doc_6a0c30e72c27b",
+                    "label": "JOB OFFERS",
+                    "filename": "1779183847_0_PCL_Offer_PCL-D15A28-6434.pdf",
+                    "url": "\/api\/uploads\/lmia_records\/1779183847_0_PCL_Offer_PCL-D15A28-6434.pdf",
+                    "uploaded_at": "2026-05-19 09:44:07"
+                }
+            ]
+        },
+        {
+            "app_number": "40594483039",
+            "uci": "",
+            "lmia_number": "#8796821",
+            "full_name": "KAMIL AHMED",
+            "employer_name": "PCL LTD COMPANY",
+            "dob": "1992-12-25",
+            "passport_number": "EL0995759",
+            "status": "In Progress",
+            "issue_date": "2026-05-01",
+            "expiry_date": "2026-09-01",
+            "remarks": "Applicants are advised to ensure all information and supporting documents are accurate and valid. Any discrepancy identified during assessment may affect processing outcomes.",
+            "id": "lmia_6a0e2b24b5e96",
+            "created_at": "2026-05-20 21:44:04",
+            "documents": [
+                {
+                    "id": "doc_6a0e2b24b5e8d",
+                    "label": "LMIA",
+                    "filename": "1779313444_0_8796821-Approved-LMIA-Canada.pdf",
+                    "url": "\/api\/uploads\/lmia_records\/1779313444_0_8796821-Approved-LMIA-Canada.pdf",
+                    "uploaded_at": "2026-05-20 21:44:04"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winner List - Thailand Lottery Office</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- CSS (Version 5.1) -->
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    
+    <!-- Page Specific CSS -->
+    <style>
+        /* Search Bar */
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 3rem auto;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .search-box input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.2);
+        }
+
+        /* Winner Grid Layout */
+        .winner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Winner Card Design */
+        .winner-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .winner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--accent-gold);
+        }
+        .winner-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--primary-emerald);
+        }
+
+        /* Profile Icon */
+        .profile-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #f0fdf4;
+            color: var(--primary-emerald);
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 2px solid var(--accent-gold);
+        }
+
+        /* Data Fields */
+        .w-name { font-weight: 700; font-size: 1.1rem; color: #333; margin-bottom: 5px; }
+        .w-country { font-size: 0.85rem; color: #666; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
+        
+        .w-details {
+            width: 100%;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .w-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 0.9rem;
+        }
+        .w-row:last-child { border-bottom: none; }
+        .w-label { color: #555; }
+        .w-val { font-weight: 700; color: #333; font-family: var(--font-mono); }
+        
+        .val-win { color: var(--primary-emerald); }
+        .val-vat { color: #d9534f; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="logo-img"> 
+                <div class="logo-text">
+                    <h1>Government Lottery</h1>
+                    <span>THAILAND LOTTERY OFFICE</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="container page-content">
+        
+        <div class="section-title">
+            <h2>Official Winner List</h2>
+            <p>Transparency is our priority. Below is the list of recent lucky winners.</p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterWinners()" placeholder="Search by Name or Ticket Number...">
+        </div>
+
+        <!-- WINNER LIST CONTAINER -->
+        <div id="winner-container" class="winner-grid">
+            <!-- JavaScript will generate 100 cards here -->
+            <div style="text-align: center; width: 100%; grid-column: 1/-1;">Loading Winners Data...</div>
+        </div>
+
+    </main>
+
+    <!-- 4. FLOATING SUPPORT -->
+    <div class="floating-support">
+        <a href="https://wa.me/message/6VIXRIHCRFVBP1" target="_blank" class="support-btn" data-label="WhatsApp" style="background: #25D366;"><img src="assets/img/whatsapp.png" alt="WA" onerror="this.style.display='none';this.parentNode.innerText='WA'"></a>
+        <a href="https://s.imoim.net/p2Sz4S" target="_blank" class="support-btn" data-label="IMO" style="background: #0088cc;"><img src="assets/img/imo.png" alt="IMO" onerror="this.style.display='none';this.parentNode.innerText='IMO'"></a>
+    </div>
+
+    <!-- 5. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>THAILAND LOTTERY OFFICE ADDRESS</h4>
+                    <p style="font-size: 0.9rem; color: #ccc;">359 Nonthaburi Road, Tha Sai,<br>Mueang Nonthaburi District,<br>Nonthaburi 11000, Thailand.</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem; color: var(--accent-gold);">Open: Mon-Fri (07:30 - 15:30)</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL & POLICY</h4>
+                    <ul>
+                         <li><a href="terms.html">> > TEMS & CONDITION < <</a></li>
+                    <li><a href="gamesrules.html">> > GAMES RULES < <</a></li>
+                    <li><a href="privacy.html">> > PRIVACY POLICY < <</a></li>
+                    <li><a href="about.html">> > ABOUT US < <</a></li>
+                    <li><a href="manual.html">> > USER GUIDE < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CENTERED FOOTER PAYMENT BUTTON -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #444;">
+                <a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment" style="padding: 12px 30px; font-size: 1rem;">
+                    Payment My Vat
+                </a>
+            </div>
+
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/config.js?v=5.1"></script>
+    <script>
+        function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }
+
+        // --- GENERATE 100 WINNERS (Script Logic) ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.getElementById('winner-container');
+            container.innerHTML = ""; // Clear loader
+
+            const countries = [
+                { name: "Thailand", flag: "🇹🇭" }, { name: "UAE", flag: "🇦🇪" }, 
+                { name: "Saudi Arabia", flag: "🇸🇦" }, { name: "Kuwait", flag: "🇰🇼" },
+                { name: "India", flag: "🇮🇳" }, { name: "Bangladesh", flag: "🇧🇩" },
+                { name: "Qatar", flag: "🇶🇦" }, { name: "Oman", flag: "🇴🇲" }
+            ];
+
+            const firstNames = ["Somchai", "Ahmed", "Rahul", "Mohammed", "Arthit", "Somsak", "Fatima", "Priya", "Abdul", "Nattapong", "Vijay", "Hassan", "Kamal", "Sunil", "Ibrahim"];
+            const lastNames = ["Khan", "Kumar", "Singh", "Al-Fayed", "Jai-dee", "Wong", "Patel", "Ali", "Rahman", "Suk", "Chai"];
+
+            // Generate 100 Rows
+            for(let i=0; i<100; i++) {
+                // Random Data
+                const fname = firstNames[Math.floor(Math.random() * firstNames.length)];
+                const lname = lastNames[Math.floor(Math.random() * lastNames.length)];
+                const fullName = `${fname} ${lname}`;
+                const country = countries[Math.floor(Math.random() * countries.length)];
+                const ticket = Math.floor(100000 + Math.random() * 900000); // 6 Digit
+                
+                // Money Logic
+                const winAmount = (Math.floor(Math.random() * 50) + 10) * 10000; // 100k to 600k
+                const vatAmount = Math.floor(winAmount * 0.07); // 7% VAT
+
+                // Create Card
+                const card = document.createElement('div');
+                card.className = 'winner-card';
+                card.innerHTML = `
+                    <div class="profile-icon">${fname.charAt(0)}${lname.charAt(0)}</div>
+                    <div class="w-name">${fullName}</div>
+                    <div class="w-country"><span>${country.flag}</span> ${country.name}</div>
+                    
+                    <div class="w-details">
+                        <div class="w-row">
+                            <span class="w-label">Ticket No:</span>
+                            <span class="w-val text-dark">${ticket}</span>
+                        </div>
+                        <div class="w-row">
+                            <span class="w-label">Total Won:</span>
+                            <span class="w-val val-win">${winAmount.toLocaleString()} THB</span>
+                        </div>
+                        <div class="w-row">
+                            <span class="w-label">VAT Paid:</span>
+                            <span class="w-val val-vat">${vatAmount.toLocaleString()} THB</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        });
+
+        // Search Function
+        function filterWinners() {
+            let input = document.getElementById('searchInput').value.toUpperCase();
+            let cards = document.getElementsByClassName('winner-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].querySelector(".w-name").innerText;
+                let ticket = cards[i].querySelector(".w-val").innerText; // Ticket is first w-val
+                
+                if (name.toUpperCase().indexOf(input) > -1 || ticket.indexOf(input) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

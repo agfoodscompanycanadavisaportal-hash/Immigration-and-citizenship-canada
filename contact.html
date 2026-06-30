@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Thailand Lottery Office</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS (Version 5.1) -->
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-card h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: #F8FAFC;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            background: #e2e8f0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 1. HEADER -->
+<header>
+    <div class="container nav-container">
+        <div class="logo-area">
+            <img src="assets/img/logo.png" alt="Logo" class="logo-img"> 
+            <div class="logo-text">
+                <h1>Government Lottery</h1>
+                <span>THAILAND LOTTERY OFFICE</span>
+            </div>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="index.html">HOME PAGE</a></li>
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- 2. SCROLLING NOTICE -->
+<div class="news-ticker-wrap">
+    <div class="ticker-title">NOTICE</div>
+    <div class="ticker-content" id="news-ticker-content">
+        Welcome to Thailand Lottery Office. Please check the latest draw results and verify your tickets.
+    </div>
+</div>
+
+<!-- 3. MAIN CONTENT -->
+<main class="container" style="margin-top: 40px; margin-bottom: 60px;">
+
+    <div class="text-center" style="margin-bottom: 40px;">
+        <h2 style="font-family: 'Merriweather', serif; color: var(--primary); font-size: clamp(2rem, 5vw, 3rem);">
+            Get in Touch
+        </h2>
+        <p style="color: var(--text-light);">
+            We are here to assist you with any inquiries regarding the lottery.
+        </p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-card">
+            <h3>Headquarters</h3>
+
+            <div class="info-item">
+                <span class="info-icon">📍</span>
+                <div>
+                    <strong>Government Lottery Authority</strong><br>
+                    359 Nonthaburi Road, Tha Sai,<br>
+                    Mueang Nonthaburi District,<br>
+                    Nonthaburi 11000, Thailand
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">📞</span>
+                <div>
+                    <strong>Call Center:</strong><br>
+                    <a href="tel:025289999" style="text-decoration: none; color: var(--primary); font-weight: 600;">
+                        +66-631340096 / +44-7455684432
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">✉️</span>
+                <div>
+                    <strong>Email Support:</strong><br>
+                    <a href="mailto:contact@lotteryteam.online" style="text-decoration: none; color: var(--primary); font-weight: 600;">
+                        contact@lotteryteam.online
+                        governmentlottaryoffice@gmail.com
+
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">🕒</span>
+                <div>
+                    <strong>Office Hours:</strong><br>
+                    Mon - Fri: 07:30 - 15:30<br>
+                    (Closed on Public Holidays)
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <h3>Send Message</h3>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-textarea" rows="5" placeholder="How can we help you?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18..."
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+</main>
+
+<!-- 4. FLOATING SUPPORT -->
+<div class="floating-support">
+    <a href="https://wa.me/message/6VIXRIHCRFVBP1" target="_blank" class="support-btn" data-label="WhatsApp" style="background: #25D366;">
+        <img src="assets/img/whatsapp.png" alt="WA" onerror="this.style.display='none';this.parentNode.innerText='WA'">
+    </a>
+    <a href="https://s.imoim.net/p2Sz4S" target="_blank" class="support-btn" data-label="IMO" style="background: #0088cc;">
+        <img src="assets/img/imo.png" alt="IMO" onerror="this.style.display='none';this.parentNode.innerText='IMO'">
+    </a>
+</div>
+
+<!-- 5. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>THAILAND LOTTERY OFFICE ADDRESS</h4>
+                    <p style="font-size: 0.9rem; color: #ccc;">359 Nonthaburi Road, Tha Sai,<br>Mueang Nonthaburi District,<br>Nonthaburi 11000, Thailand.</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem; color: var(--accent-gold);">Open: Mon-Fri (07:30 - 15:30)</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL & POLICY</h4>
+                    <ul>
+                         <li><a href="terms.html">> > TEMS & CONDITION < <</a></li>
+                    <li><a href="gamesrules.html">> > GAMES RULES < <</a></li>
+                    <li><a href="privacy.html">> > PRIVACY POLICY < <</a></li>
+                    <li><a href="about.html">> > ABOUT US < <</a></li>
+                    <li><a href="manual.html">> > USER GUIDE < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CENTERED FOOTER PAYMENT BUTTON -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #444;">
+                <a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment" style="padding: 12px 30px; font-size: 1rem;">
+                    Payment My Vat
+                </a>
+            </div>
+
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js?v=5.1"></script>
+    <script src="assets/js/live-fetch.js?v=5.1"></script>
+    <script>function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }</script>
+</body>
+</html>

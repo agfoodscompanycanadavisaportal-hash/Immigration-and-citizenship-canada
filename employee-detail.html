@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Verification - Thailand Lottery Office</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+    <!-- CSS (Version 5.1) -->
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    
+    <style>
+        /* --- Employee Page Specific Styles --- */
+        
+        .employee-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        /* Top Profile Section */
+        .profile-header {
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            border-bottom: 2px solid #f0f0f0;
+            background: linear-gradient(to bottom, #fff, #f9fdfb);
+        }
+
+        .profile-img-box {
+            width: 200px;
+            height: 220px;
+            border: 5px solid var(--primary-emerald);
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .profile-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex-grow: 1;
+        }
+        .profile-info h2 {
+            margin-bottom: 5px;
+            font-size: 2rem;
+            color: var(--primary-emerald);
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .profile-info h3 {
+            font-family: var(--font-sans);
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .detail-item {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .detail-label {
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .detail-value {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 600;
+            font-family: var(--font-mono);
+        }
+
+        /* Documents Section */
+        .docs-section {
+            padding: 30px;
+        }
+        .docs-title {
+            font-family: var(--font-serif);
+            color: var(--primary-emerald);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 15px;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .doc-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            background: #f9f9f9;
+        }
+        .doc-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-gold);
+        }
+        .doc-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Description Text */
+        .desc-box {
+            background: #f4fcf8;
+            border: 1px solid #d1e7dd;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: justify;
+            color: #333;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .profile-img-box {
+                width: 160px;
+                height: 180px;
+            }
+            .details-grid {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="logo-img"> 
+                <div class="logo-text">
+                    <h1>Government Lottery</h1>
+                    <span>THAILAND LOTTERY OFFICE</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-list.html">> > ALL EMPLOYEES < <</a></li>
+                    <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. SCROLLING NOTICE -->
+    <div class="news-ticker-wrap">
+        <div class="ticker-title">NOTICE</div>
+        <div class="ticker-content" id="news-ticker-content">Official Employee Verification Portal - Thailand Lottery Office. Verify identity before any official transaction.</div>
+    </div>
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="container page-content">
+        
+        <div class="section-title">
+            <h2>Official Employee Verification</h2>
+            <p>Authorized Personnel Profile & Documentation</p>
+        </div>
+
+        <div class="employee-card">
+            
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-img-box">
+                    <!-- CHANGE IMAGE HERE -->
+                    <img src="assets/img/employeephoto.jpg" alt="SELIM SHEIKH" onerror="this.src='https://via.placeholder.com/200x220?text=Employee+Photo'">
+                </div>
+                
+                <div class="profile-info">
+                    <h2>SELIM SHEIKH</h2>
+                    <h3>ACCOUNT MANAGER</h3>
+                    
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Father's Name</span>
+                            <span class="detail-value">OSMAN SHEIKH</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Date of Birth</span>
+                            <span class="detail-value">11 OCT 1990</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Employee ID</span>
+                            <span class="detail-value">THE-898022</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Card Issued</span>
+                            <span class="detail-value">01 JAN 2026</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Card Expired</span>
+                            <span class="detail-value">01 JAN 2035</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value" style="color: green;">● ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="docs-section">
+                <h3 class="docs-title">Identity & Official Documents</h3>
+                
+                <div class="docs-grid">
+                    <!-- ID Cards (4 Images) -->
+                    <div class="doc-item" style="aspect-ratio: 1.6/1;">
+                        <img src="assets/img/id1.png" alt="ID Front" onerror="this.src='https://via.placeholder.com/160x100?text=ID+1'">
+                    </div>
+                    <div class="doc-item" style="aspect-ratio: 1.6/1;">
+                        <img src="assets/img/id2.png" alt="ID Back" onerror="this.src='https://via.placeholder.com/160x100?text=ID+2'">
+                    </div>
+                    <div class="doc-item" style="aspect-ratio: 1.6/1;">
+                        <img src="assets/img/id3.png" alt="ID 3" onerror="this.src='https://via.placeholder.com/160x100?text=ID+3'">
+                    </div>
+                    <div class="doc-item" style="aspect-ratio: 1.6/1;">
+                        <img src="assets/img/id4.png" alt="ID 4" onerror="this.src='https://via.placeholder.com/160x100?text=ID+4'">
+                    </div>
+                    
+                    <!-- Passport (Portrait) -->
+                    <div class="doc-item" style="aspect-ratio: 3/4; grid-row: span 2;">
+                        <img src="assets/img/passport.png" alt="Passport" onerror="this.src='https://via.placeholder.com/150x200?text=Passport'">
+                    </div>
+                    
+                    <!-- Office Doc (Portrait/A4) -->
+                    <div class="doc-item" style="aspect-ratio: 3/4; grid-row: span 2;">
+                        <img src="assets/img/officedoc.jpg" alt="Official Doc" onerror="this.src='https://via.placeholder.com/150x200?text=Document'">
+                    </div>
+                </div>
+
+                <h3 class="docs-title">Official Employment Statement</h3>
+                
+                <div class="desc-box">
+                    <p>
+                        <strong>Thailand Lottery Office</strong> operates under regulated governmental authority and oversees national lottery operations, financial distribution, and prize management. 
+                        <br><br>
+                        Mr. <strong>SELIM SHEIKH</strong> is officially appointed as <strong>Account Manager</strong> under the financial administration department. His responsibilities include managing prize disbursement accounts, monitoring cash pool transactions, and maintaining secure documentation records.
+                        <br><br>
+                        All official lottery employees are subject to strict regulatory compliance, identity verification protocols, and operational transparency policies. This page confirms that the above individual is registered within the internal employment database of Thailand Lottery Office for the stated validity period.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 4. FLOATING SUPPORT -->
+    <div class="floating-support">
+        <a href="https://wa.me/message/6VIXRIHCRFVBP1" target="_blank" class="support-btn" data-label="WhatsApp" style="background: #25D366;"><img src="assets/img/whatsapp.png" alt="WA" onerror="this.style.display='none';this.parentNode.innerText='WA'"></a>
+        <a href="https://s.imoim.net/p2Sz4S" target="_blank" class="support-btn" data-label="IMO" style="background: #0088cc;"><img src="assets/img/imo.png" alt="IMO" onerror="this.style.display='none';this.parentNode.innerText='IMO'"></a>
+    </div>
+
+    <!-- 5. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>THAILAND LOTTERY OFFICE ADDRESS</h4>
+                    <p style="font-size: 0.9rem; color: #ccc;">359 Nonthaburi Road, Tha Sai,<br>Mueang Nonthaburi District,<br>Nonthaburi 11000, Thailand.</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem; color: var(--accent-gold);">Open: Mon-Fri (07:30 - 15:30)</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL & POLICY</h4>
+                    <ul>
+                         <li><a href="terms.html">> > TEMS & CONDITION < <</a></li>
+                    <li><a href="gamesrules.html">> > GAMES RULES < <</a></li>
+                    <li><a href="privacy.html">> > PRIVACY POLICY < <</a></li>
+                    <li><a href="about.html">> > ABOUT US < <</a></li>
+                    <li><a href="manual.html">> > USER GUIDE < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CENTERED FOOTER PAYMENT BUTTON -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #444;">
+                <a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment" style="padding: 12px 30px; font-size: 1rem;">
+                    Payment My Vat
+                </a>
+            </div>
+
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js?v=5.1"></script>
+    <script src="assets/js/live-fetch.js?v=5.1"></script>
+    <script>function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }</script>
+</body>
+</html>

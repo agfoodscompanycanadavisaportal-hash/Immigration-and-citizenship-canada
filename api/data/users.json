@@ -1,0 +1,32 @@
+[
+    {
+        "id": "admin-1",
+        "username": "admin",
+        "email": "immicanadaupdate@gmail.com",
+        "password": "admin123",
+        "role": "admin",
+        "created_at": "2026-04-16T02:30:00Z"
+    },
+    {
+        "id": "u_69fe8373978a9",
+        "email": "ovivai882@gmail.com",
+        "password": "password123",
+        "role": "user",
+        "created_at": "2026-05-09 00:44:35"
+    },
+    {
+        "id": "u_69fe8495c9eb7",
+        "email": "sheakhkamal551@gmail.com",
+        "password": "password123",
+        "role": "user",
+        "created_at": "2026-05-09 00:49:25"
+    },
+    {
+        "id": "u_6a0cd40bbe2b1",
+        "username": "mdsaifulislamzakariya0",
+        "email": "saifulislamzakaria0@gmail.com",
+        "password": "password123",
+        "role": "user",
+        "created_at": "2026-05-19 21:20:11"
+    }
+]

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Registration - Thailand Lottery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    <style>
+        body { background: #f4f7f6; }
+        .auth-container { max-width: 500px; margin: 40px auto; background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 5px solid var(--accent-gold); }
+        .auth-container h2 { text-align: center; color: var(--primary-emerald); margin-bottom: 25px; font-family: 'Merriweather', serif; font-size: 1.8rem; }
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #444; }
+        .form-group input { width: 100%; padding: 14px; border: 2px solid #eee; border-radius: 8px; font-size: 1rem; background: #fafafa; transition: 0.3s; box-sizing: border-box; }
+        .form-group input:focus { border-color: var(--accent-gold); background: #fff; outline: none; }
+        .toggle-password { position: absolute; right: 15px; top: 42px; cursor: pointer; color: #888; font-size: 1.2rem; }
+        .btn-submit { width: 100%; background: var(--accent-gold); color: #fff; padding: 15px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .btn-submit:hover { background: #b08d1f; transform: translateY(-2px); }
+        .auth-link { text-align: center; margin-top: 20px; font-size: 0.95rem; color: #666; }
+        .auth-link a { color: var(--primary-emerald); text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="logo-img"> 
+                <div class="logo-text"><h1>Government Lottery</h1><span>THAILAND LOTTERY OFFICE</span></div>
+            </div>
+            <div class="menu-toggle" onclick="document.getElementById('nav-menu').classList.toggle('active')">☰</div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    <li><a href="employee-list.html">> > ALL EMPLOYEES < <</a></li>
+                    <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="news-ticker-wrap">
+        <div class="ticker-title">NOTICE</div>
+        <div class="ticker-content">Create your official gamer profile to buy tickets online.</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container page-content">
+        <div class="auth-container">
+            <h2>Create Gamer Account</h2>
+            <form id="regForm" autocomplete="off">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="Enter full name" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" required placeholder="Enter mobile number" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label>Create Password</label>
+                    <input type="password" id="password" required placeholder="Create a strong password" autocomplete="new-password">
+                    <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                </div>
+                <button type="submit" class="btn-submit" id="regBtn">Register Now</button>
+            </form>
+            <div class="auth-link">Already have an account? <a href="gamer-login.html">Login Here</a></div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>THAILAND LOTTERY OFFICE ADDRESS</h4>
+                    <p style="font-size: 0.9rem; color: #ccc;">359 Nonthaburi Road, Tha Sai,<br>Mueang Nonthaburi District,<br>Nonthaburi 11000, Thailand.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">> > HOME PAGE < <</a></li>
+                        <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                        <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL & POLICY</h4>
+                    <ul>
+                         <li><a href="terms.html">> > TEMS & CONDITION < <</a></li>
+                         <li><a href="privacy.html">> > PRIVACY POLICY < <</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #444;">
+                <a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment" style="padding: 12px 30px; font-size: 1rem;">Payment My Vat</a>
+            </div>
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+        togglePassword.addEventListener('click', function () {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        document.getElementById('regForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('regBtn'); 
+            btn.innerText = "Processing...";
+            const phoneVal = document.getElementById('phone').value;
+            const passVal = password.value;
+            
+            const data = { name: document.getElementById('name').value, phone: phoneVal, password: passVal };
+            
+            try {
+                const res = await fetch('api/user_api.php?action=register', { method: 'POST', body: JSON.stringify(data) });
+                const result = await res.json();
+                
+                // Show Exact Alert Message
+                alert(result.message);
+                
+                if(result.status === 'success') {
+                    sessionStorage.setItem('temp_phone', phoneVal);
+                    sessionStorage.setItem('temp_pass', passVal);
+                    window.location.href = 'gamer-login.html';
+                }
+            } catch(e) { 
+                alert("Server Connection Error! Please check your network or folder permissions."); 
+                console.error(e);
+            }
+            btn.innerText = "Register Now";
+        });
+    </script>
+</body>
+</html>

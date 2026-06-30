@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Thailand Lottery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    
+    <!-- Scripts for Ticket Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        .admin-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; min-height: 60vh; }
+        
+        /* Login Screen */
+        .admin-login-box { max-width: 400px; margin: 50px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-top: 5px solid var(--primary-emerald); text-align: center; }
+        .admin-login-box h2 { color: var(--primary-emerald); margin-bottom: 20px; font-family: 'Merriweather', serif; }
+        .admin-login-box input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        .btn-login { width: 100%; padding: 12px; background: var(--primary-emerald); color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 1.1rem; }
+        
+        /* Dashboard Screen */
+        #dashboard-screen { display: none; }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 5px solid var(--primary-emerald); }
+        .dash-header h1 { margin: 0; color: var(--primary-emerald); font-family: 'Merriweather', serif; font-size: 1.5rem; }
+        .btn-logout { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* Admin Tabs Navigation */
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .admin-tab { padding: 12px 20px; background: white; border: 1px solid #ddd; border-radius: 8px; font-weight: bold; cursor: pointer; color: var(--primary-emerald); }
+        .admin-tab.active { background: var(--primary-emerald); color: white; border-color: var(--primary-emerald); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Tables for Users & Deposits */
+        .table-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow-x: auto; margin-bottom: 30px;}
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: var(--primary-emerald); font-weight: bold; }
+        .bal-text { font-weight: bold; color: #22c55e; font-size: 1.2rem; font-family: 'Roboto Mono', monospace; }
+        
+        .action-flex { display: flex; gap: 5px; align-items: center; }
+        .action-input { width: 80px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+        .action-select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-add { background: #22c55e; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-deduct { background: #f59e0b; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .u-photo { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #ddd; vertical-align: middle; margin-right: 10px; }
+
+        /* Styles for Old Ticket Generator Form */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .row { display: flex; gap: 15px; }
+        .row > div { flex: 1; }
+        .dynamic-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .code-input, .sr-input, .rb-input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .del-btn { background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+        .add-btn { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        #submit-btn { width: 100%; background: var(--primary-emerald); color: white; padding: 15px; border: none; border-radius: 4px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .hidden { display: none !important; }
+
+        /* Output Paper Wrapper (Old Ticket Design) */
+        #paper-wrapper { background: #e9ecef; padding: 20px; border-radius: 8px; text-align: center; }
+        .action-buttons { margin-bottom: 20px; }
+        .action-buttons button { padding: 10px 20px; margin: 0 5px; cursor: pointer; border: none; border-radius: 4px; background: #007bff; color: white; font-weight: bold; }
+        #ticket-paper { background: white; width: 400px; margin: 0 auto; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: left; position: relative; }
+        .ticket-header { text-align: center; border-bottom: 2px dashed #ccc; padding-bottom: 10px; margin-bottom: 15px; }
+        .ticket-top-section { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 14px; }
+        .photo-box img { width: 80px; height: 80px; border-radius: 4px; object-fit: cover; }
+        .qr-box { width: 80px; height: 80px; }
+        .ticket-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .ticket-table th, .ticket-table td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        .total-value { font-weight: bold; color: #27ae60; font-size: 18px; }
+        .ticket-footer { text-align: right; margin-top: 30px; }
+        .signature-box img { width: 100px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area"><img src="assets/img/logo.png" alt="Logo" class="logo-img"> <div class="logo-text"><h1>Government Lottery</h1><span>THAILAND LOTTERY OFFICE</span></div></div>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    <li><a href="employee-list.html">> > EMPLOYEE LIST < <</a></li>
+                    <li><a href="gamer-login.html">> > WINNERS LOGIN < <</a></li>
+                    <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        
+        <!-- 1. LOGIN SCREEN -->
+        <div id="login-screen">
+            <div class="admin-login-box">
+                <h2>Admin Login</h2>
+                <form id="adminLoginForm" autocomplete="off">
+                    <input type="text" id="admin_user" placeholder="Username" required>
+                    <input type="password" id="admin_pass" placeholder="Password" required>
+                    <button type="submit" class="btn-login" id="loginBtn">Secure Login</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. MAIN DASHBOARD -->
+        <div id="dashboard-screen">
+            
+            <div class="dash-header">
+                <h1>Admin Control Panel</h1>
+                <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('tab-users')">Gamer & Balance Management</button>
+                <button class="admin-tab" onclick="switchTab('tab-generator')">Manual Ticket Generator (Old)</button>
+            </div>
+
+            <!-- ==========================================
+                 TAB 1: GAMER & BALANCE MANAGEMENT (NEW)
+            =========================================== -->
+            <div id="tab-users" class="tab-content active">
+                
+                <div class="dash-header" style="border-left-color: #f59e0b; padding: 15px;">
+                    <h2 style="margin:0; color:#f59e0b; font-size:1.2rem;">Pending Deposit Requests</h2>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date / Req ID</th>
+                                <th>Gamer ID</th>
+                                <th>Method & Proof</th>
+                                <th>Amount</th>
+                                <th>Action (Auto Converts)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="depositTableBody">
+                            <tr><td colspan="5" style="text-align: center;">Loading requests...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="dash-header" style="padding: 15px;">
+                    <h2 style="margin:0; font-size:1.2rem;">All Registered Gamers</h2>
+                </div>
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Gamer Info</th>
+                                <th>Phone Number</th>
+                                <th>Balance & Locked Currency</th>
+                                <th>Manage Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <tr><td colspan="4" style="text-align: center;">Loading gamers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 TAB 2: OLD TICKET GENERATOR FORM
+            =========================================== -->
+            <div id="tab-generator" class="tab-content">
+                <div class="table-card" id="generator-form-area">
+                    <h2>Manual Data Entry Form</h2>
+                    <form id="entry-form">
+                        <div class="form-group row">
+                            <div><label>Registration No</label><input type="text" id="reg_no" value="REG-987654" readonly></div>
+                            <div><label>Date</label><input type="text" id="entry_date_thai" value="15-Jan-2025" readonly></div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div><label>Client Name</label><input type="text" id="name" required></div>
+                            <div><label>Country</label><input type="text" id="country" value="Saudi Arab" required></div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div><label>Contact Number</label><input type="text" id="contact" required></div>
+                            <div><label>Client Photo URL</label><input type="text" id="client_photo" placeholder="https://link-to-photo.jpg"></div>
+                        </div>
+
+                        <hr>
+                        <h3>Game Codes</h3>
+                        <div id="dynamic-rows">
+                            <div class="form-group row dynamic-row">
+                                <div style="flex: 1.5"><input type="text" class="code-input" placeholder="Code (e.g. 563)"></div>
+                                <div style="flex: 1"><input type="text" class="sr-input" placeholder="S.R Amount"></div>
+                                <div style="flex: 1"><input type="text" class="rb-input" placeholder="R.B Amount"></div>
+                                <div style="flex: 0.3"><button type="button" class="del-btn" onclick="this.parentElement.parentElement.remove()">X</button></div>
+                            </div>
+                        </div>
+                        <button type="button" class="add-btn" onclick="addOldRow()">+ Add New Code</button>
+
+                        <hr style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label style="color: #d9534f;">Manual Total Amount (With Currency)</label>
+                            <input type="text" id="manual_total" placeholder="e.g. 1500 SR" required>
+                        </div>
+                        <button type="button" onclick="submitOldData()" id="submit-btn">Submit & Generate Ticket</button>
+                    </form>
+                </div>
+
+                <!-- Old Ticket Output Paper -->
+                <div id="paper-wrapper" class="hidden">
+                    <div class="action-buttons">
+                        <button onclick="document.getElementById('paper-wrapper').classList.add('hidden'); document.getElementById('generator-form-area').classList.remove('hidden');" style="background:#6c757d;">Back to Form</button>
+                        <button onclick="window.print()">Print Ticket</button>
+                    </div>
+                    
+                    <div id="ticket-paper">
+                        <div class="ticket-header">
+                            <h2 style="font-size: 16px; font-weight: 900; margin: 0; color: #e74c3c;">THAILAND <span style="color: #2980b9;">GOVERNMENT</span> <span style="color: #27ae60;">LOTTERY OFFICE</span></h2>
+                        </div>
+                        <div class="ticket-top-section">
+                            <div class="photo-box"><img id="t-photo" src="" alt="Client"></div>
+                            <div class="ticket-info">
+                                <p><b>Name:</b> <span id="t-name"></span></p>
+                                <p><b>Country:</b> <span id="t-country"></span></p>
+                                <p><b>Reg No:</b> <span id="t-reg"></span></p>
+                                <p><b>Contact:</b> <span id="t-contact"></span></p>
+                            </div>
+                            <div class="qr-box"><div id="qrcode"></div></div>
+                        </div>
+                        <div class="ticket-invoice">
+                            <p style="font-weight:bold; border-bottom:1px solid #000;">CASH INVOICE <span style="float:right;">Date: <span id="t-date"></span></span></p>
+                            <table class="ticket-table">
+                                <thead><tr><th>CODE</th><th>S.R</th><th>R.B</th></tr></thead>
+                                <tbody id="t-tbody"></tbody>
+                                <tfoot><tr><td colspan="2" style="text-align:right; font-weight:bold;">Total Amount:</td><td id="t-total" class="total-value"></td></tr></tfoot>
+                            </table>
+                        </div>
+                        <div class="ticket-footer">
+                            <div class="signature-box">
+                                <img src="assets/img/signature.png" alt="Signature">
+                                <p style="font-size:12px;">Authorized Signature</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Tab 2 -->
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }
+
+        // ====== SYSTEM 1: LOGIN & TABS LOGIC ======
+        let adminToken = sessionStorage.getItem('admin_token');
+        if(adminToken) {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard-screen').style.display = 'block';
+            loadData();
+        }
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn'); btn.innerText = "Checking...";
+            const data = { username: document.getElementById('admin_user').value, password: document.getElementById('admin_pass').value };
+            try {
+                const res = await fetch('api/admin_api.php?action=login', { method: 'POST', body: JSON.stringify(data) });
+                const result = await res.json();
+                if(result.status === 'success') {
+                    sessionStorage.setItem('admin_token', result.token); adminToken = result.token;
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('dashboard-screen').style.display = 'block';
+                    loadData();
+                } else { alert(result.message); }
+            } catch(e) { alert("Error connecting to server."); }
+            btn.innerText = "Secure Login";
+        });
+
+        function logoutAdmin() { sessionStorage.removeItem('admin_token'); window.location.reload(); }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // ====== SYSTEM 2: BALANCE & DEPOSIT MANAGEMENT ======
+        function loadData() { loadUsers(); loadDeposits(); }
+
+        async function loadDeposits() {
+            const tbody = document.getElementById('depositTableBody');
+            const res = await fetch(`api/admin_api.php?action=get_deposits&token=${adminToken}`);
+            const result = await res.json();
+            if(result.status === 'success') {
+                if(result.deposits.length === 0) return tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #888;">No pending requests.</td></tr>';
+                let html = '';
+                result.deposits.forEach(d => {
+                    html += `<tr>
+                        <td><b>${d.req_id}</b><br><small>${d.date}</small></td>
+                        <td><b>${d.user_id}</b></td>
+                        <td><b>${d.method}</b><br>Proof: <span style="color:#ef4444">${d.proof}</span></td>
+                        <td class="bal-text">${d.amount} BDT</td>
+                        <td>
+                            <button class="btn-add" onclick="processDeposit('${d.req_id}', 'Approved')">Approve</button>
+                            <button class="btn-deduct" onclick="processDeposit('${d.req_id}', 'Rejected')">Reject</button>
+                        </td>
+                    </tr>`;
+                });
+                tbody.innerHTML = html;
+            }
+        }
+
+        async function processDeposit(req_id, status) {
+            if(confirm(`Mark this request as ${status}?`)) {
+                const res = await fetch(`api/admin_api.php?action=approve_deposit&token=${adminToken}`, {
+                    method: 'POST', body: JSON.stringify({ req_id: req_id, status: status })
+                });
+                const result = await res.json();
+                alert(result.message);
+                if(result.status === 'success') loadData();
+            }
+        }
+
+        async function loadUsers() {
+            const tbody = document.getElementById('userTableBody');
+            const res = await fetch(`api/admin_api.php?action=get_users&token=${adminToken}`);
+            const result = await res.json();
+            if(result.status === 'success') {
+                let html = '';
+                result.users.forEach(u => {
+                    let photo = u.photo ? u.photo : 'assets/img/default-avatar.png';
+                    let cur = u.currency ? u.currency : '<span style="color:red;font-size:0.8rem">Not Locked</span>';
+                    html += `<tr>
+                        <td><img src="${photo}" class="u-photo"> <b>${u.name}</b><br><small style="color:#888;">ID: ${u.id}</small></td>
+                        <td>${u.phone}</td>
+                        <td><span class="bal-text">${u.balance}</span> <b>${cur}</b></td>
+                        <td>
+                            <div class="action-flex">
+                                <input type="number" id="amt_${u.id}" class="action-input" placeholder="0.00">
+                                <select id="cur_${u.id}" class="action-select">
+                                    <option value="BDT">BDT</option><option value="SAR">SAR</option><option value="AED">AED</option>
+                                    <option value="MYR">MYR</option><option value="THB">THB</option>
+                                </select>
+                                <button class="btn-add" onclick="updateBalance('${u.id}', 'add')">Add</button>
+                                <button class="btn-deduct" onclick="updateBalance('${u.id}', 'deduct')">Cut</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                });
+                tbody.innerHTML = html;
+            }
+        }
+
+        async function updateBalance(uid, type) {
+            const amtInput = document.getElementById(`amt_${uid}`);
+            const curInput = document.getElementById(`cur_${uid}`);
+            const amt = parseFloat(amtInput.value);
+            if(isNaN(amt) || amt <= 0) return alert("Enter valid amount!");
+
+            if(confirm(`Do you want to ${type} ${amt} ${curInput.value} for user ${uid}?`)) {
+                const res = await fetch(`api/admin_api.php?action=update_balance&token=${adminToken}`, {
+                    method: 'POST', body: JSON.stringify({ user_id: uid, amount: amt, type: type, admin_currency: curInput.value })
+                });
+                const result = await res.json();
+                alert(result.message);
+                if(result.status === 'success') { amtInput.value = ''; loadUsers(); }
+            }
+        }
+
+        // ====== SYSTEM 3: OLD MANUAL TICKET GENERATOR ======
+        function addOldRow() {
+            const r = document.createElement('div'); r.className = 'form-group row dynamic-row';
+            r.innerHTML = `<div style="flex: 1.5"><input type="text" class="code-input" placeholder="Code"></div>
+                           <div style="flex: 1"><input type="text" class="sr-input" placeholder="S.R Amt"></div>
+                           <div style="flex: 1"><input type="text" class="rb-input" placeholder="R.B Amt"></div>
+                           <div style="flex: 0.3"><button type="button" class="del-btn" onclick="this.parentElement.parentElement.remove()">X</button></div>`;
+            document.getElementById('dynamic-rows').appendChild(r);
+        }
+
+        function submitOldData() {
+            // Get values
+            document.getElementById('t-name').innerText = document.getElementById('name').value;
+            document.getElementById('t-country').innerText = document.getElementById('country').value;
+            document.getElementById('t-reg').innerText = document.getElementById('reg_no').value;
+            document.getElementById('t-contact').innerText = document.getElementById('contact').value;
+            document.getElementById('t-date').innerText = document.getElementById('entry_date_thai').value;
+            document.getElementById('t-total').innerText = document.getElementById('manual_total').value;
+            
+            // Photo
+            let pUrl = document.getElementById('client_photo').value;
+            document.getElementById('t-photo').src = pUrl ? pUrl : 'assets/img/default-avatar.png';
+
+            // QR Code
+            document.getElementById('qrcode').innerHTML = "";
+            new QRCode(document.getElementById("qrcode"), { text: document.getElementById('reg_no').value, width: 80, height: 80 });
+
+            // Table Rows
+            let tbody = '';
+            document.querySelectorAll('#dynamic-rows .dynamic-row').forEach(row => {
+                let code = row.querySelector('.code-input').value;
+                let sr = row.querySelector('.sr-input').value;
+                let rb = row.querySelector('.rb-input').value;
+                if(code) tbody += `<tr><td><b>${code}</b></td><td>${sr}</td><td>${rb}</td></tr>`;
+            });
+            document.getElementById('t-tbody').innerHTML = tbody;
+
+            // Show Paper
+            document.getElementById('generator-form-area').classList.add('hidden');
+            document.getElementById('paper-wrapper').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

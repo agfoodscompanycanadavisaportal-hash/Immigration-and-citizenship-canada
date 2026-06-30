@@ -1,0 +1,40 @@
+# ----------------------------------------------------------------------
+# 1. ENABLE REWRITE ENGINE
+# ----------------------------------------------------------------------
+RewriteEngine On
+
+# ----------------------------------------------------------------------
+# 2. FORCE HTTPS (Security)
+# ----------------------------------------------------------------------
+# Automatically redirects HTTP to HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ----------------------------------------------------------------------
+# 3. PRETTY URLS (REMOVE .html EXTENSION)
+# ----------------------------------------------------------------------
+# Allows users to access pages without .html (e.g., domain.com/results)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
+
+# ----------------------------------------------------------------------
+# 4. DISABLE BROWSER CACHING (INSTANT UPDATES)
+# ----------------------------------------------------------------------
+# Forces browsers to fetch new versions of files instead of using cache
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|htm|php|css|js)$">
+        FileETag None
+        Header unset ETag
+        Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 5. CUSTOM ERROR PAGES
+# ----------------------------------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+# Disable Directory Browsing
+Options -Indexes

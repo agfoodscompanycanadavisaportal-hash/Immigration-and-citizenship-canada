@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Thailand Lottery Office</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;600&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- CSS (Version 5.1) -->
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    
+    <style>
+        .about-header {
+            background: linear-gradient(rgba(0, 95, 60, 0.9), rgba(0, 95, 60, 0.8)), url('assets/img/seal.png');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .about-header h2 { color: #fff; font-size: 2.5rem; margin-bottom: 1rem; border-bottom: none; }
+        .about-header p { color: #e0e0e0; font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+
+        .content-block { margin-bottom: 3rem; text-align: justify; }
+        .content-block h3 { border-left: 5px solid var(--accent-gold); padding-left: 15px; margin-bottom: 1.5rem; }
+        .content-block p { margin-bottom: 1rem; line-height: 1.8; color: #444; }
+
+        .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 2rem 0; }
+        .mission-card { background: #f9f9f9; padding: 25px; border-radius: 8px; border-top: 4px solid var(--primary-emerald); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .mission-card h4 { color: var(--primary-emerald); margin-bottom: 10px; font-family: var(--font-serif); }
+
+        .history-timeline { border-left: 3px solid #ddd; padding-left: 20px; margin-left: 10px; }
+        .timeline-item { margin-bottom: 20px; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -28px; top: 5px; width: 14px; height: 14px; background: var(--accent-gold); border-radius: 50%; }
+        .timeline-date { font-weight: bold; color: var(--primary-emerald); }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="assets/img/logo.png" alt="Logo" class="logo-img"> 
+                <div class="logo-text">
+                    <h1>Government Lottery</h1>
+                    <span>THAILAND LOTTERY OFFICE</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    <li><a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment">Payment My Vat</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. SCROLLING NOTICE -->
+    <div class="news-ticker-wrap">
+        <div class="ticker-title">NOTICE</div>
+        <div class="ticker-content" id="news-ticker-content">Welcome to Thailand Lottery Office. Please check the latest draw results and verify your tickets.</div>
+    </div>
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="container page-content">
+        
+        <!-- Hero Banner -->
+        <div class="about-header">
+            <h2>About The Government Lottery Office</h2>
+            <p>Commitment to Integrity, Transparency, and National Development since 1939.</p>
+        </div>
+
+        <div class="card">
+            
+            <!-- Introduction -->
+            <div class="content-block">
+                <h3>Who We Are</h3>
+                <p>
+                    The Government Lottery Office (GLO) is a state enterprise under the Ministry of Finance of Thailand. Established to manage and operate the printing and distribution of lottery tickets, our primary objective is to generate revenue for the state in a transparent and regulated manner. This revenue is pivotal for national development, funding public welfare projects, educational scholarships, charitable organizations, and essential infrastructure across the Kingdom.
+                </p>
+                <p>
+                    We operate with strict adherence to the Government Lottery Office Act B.E. 2517 (1974), ensuring that every draw is conducted with the highest standards of fairness and integrity. Our modern approach integrates advanced technology to secure the lottery process, protecting consumers from fraud and ensuring that prizes are distributed accurately and promptly.
+                </p>
+            </div>
+
+            <!-- Vision & Mission -->
+            <div class="content-block">
+                <h3>Vision & Mission</h3>
+                <div class="mission-grid">
+                    <div class="mission-card">
+                        <h4>Our Vision</h4>
+                        <p>To be a leading state enterprise that is modern, transparent, and socially responsible, recognized internationally for excellence in lottery management.</p>
+                    </div>
+                    <div class="mission-card">
+                        <h4>Our Mission</h4>
+                        <p>1. To manage the lottery business with efficiency, transparency, and accountability.<br>2. To generate revenue for state development and social welfare.<br>3. To innovate and modernize operations for better public service.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="content-block">
+                <h3>Historical Milestones</h3>
+                <p>The history of the lottery in Thailand dates back to the reign of King Rama V. What started as a means to aid the country during economic difficulties has evolved into a structured institution.</p>
+                
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-date">1874 (King Rama V)</span>
+                        <p>First lottery issued on the occasion of the King's birthday to grant permission for an English merchant to sell tickets.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">1939 (April 5)</span>
+                        <p>Establishment of the Government Lottery Office to formalize and regulate lottery operations in Thailand.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">1974</span>
+                        <p>Enactment of the Government Lottery Office Act B.E. 2517, providing a legal framework for operations.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">Present Day</span>
+                        <p>Implementation of digital platforms (GLO Digital Lottery) to enhance accessibility and reduce overpricing issues.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Responsibility -->
+            <div class="content-block">
+                <h3>Corporate Social Responsibility (CSR)</h3>
+                <p>
+                    The GLO is not just about generating revenue; we are deeply committed to giving back to society. A significant portion of our proceeds goes directly to the Thai Red Cross Society, scholarship funds for underprivileged students, and various charitable foundations.
+                </p>
+                <p>
+                    We also actively participate in community development programs, disaster relief efforts, and environmental conservation projects. By purchasing a government lottery ticket, you are directly contributing to the betterment of Thai society.
+                </p>
+            </div>
+
+            <!-- Organizational Structure -->
+            <div class="content-block">
+                <h3>Organizational Structure</h3>
+                <p>
+                    The GLO is governed by a Board of Directors appointed by the Cabinet. The Director-General serves as the chief executive, overseeing various departments including the Bureau of Printing Affairs, Bureau of Prize Payment, and Bureau of Legal Affairs. This structure ensures a system of checks and balances, maintaining the integrity of our operations.
+                </p>
+            </div>
+
+            <!-- Conclusion -->
+            <div class="content-block" style="border-top: 1px solid #eee; padding-top: 2rem; text-align: center;">
+                <h4 style="color: var(--primary-emerald);">Committed to Excellence</h4>
+                <p>We thank the people of Thailand for their trust and support. We pledge to continue our operations with the utmost honesty and dedication.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 4. FLOATING SUPPORT -->
+    <div class="floating-support">
+        <a href="https://wa.me/message/6VIXRIHCRFVBP1" target="_blank" class="support-btn" data-label="WhatsApp" style="background: #25D366;"><img src="assets/img/whatsapp.png" alt="WA" onerror="this.style.display='none';this.parentNode.innerText='WA'"></a>
+        <a href="https://s.imoim.net/p2Sz4S" target="_blank" class="support-btn" data-label="IMO" style="background: #0088cc;"><img src="assets/img/imo.png" alt="IMO" onerror="this.style.display='none';this.parentNode.innerText='IMO'"></a>
+    </div>
+
+   <!-- 5. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>THAILAND LOTTERY OFFICE ADDRESS</h4>
+                    <p style="font-size: 0.9rem; color: #ccc;">359 Nonthaburi Road, Tha Sai,<br>Mueang Nonthaburi District,<br>Nonthaburi 11000, Thailand.</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem; color: var(--accent-gold);">Open: Mon-Fri (07:30 - 15:30)</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>QUICK LINKS</h4>
+                    <ul>
+                        <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><a href="verify.php">> > WINNERS VERIFY < <</a></li>
+                    <li><a href="winnerlist.html">> > WINNERS LIST < <</a></li>
+                    <li><a href="result.html">> > DRAW RESULTS < <</a></li>
+                    <li><a href="happyclient&5starreview.html">> > HAPPY CLIENTS < <</a></li>
+                    <li><a href="contact.html">> > CONTACT NOW < <</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>LEGAL & POLICY</h4>
+                    <ul>
+                         <li><a href="terms.html">> > TEMS & CONDITION < <</a></li>
+                    <li><a href="gamesrules.html">> > GAMES RULES < <</a></li>
+                    <li><a href="privacy.html">> > PRIVACY POLICY < <</a></li>
+                    <li><a href="about.html">> > ABOUT US < <</a></li>
+                    <li><a href="manual.html">> > USER GUIDE < <</a></li>
+                    <li><a href="employee-detail.html">> > ACCOUNT MANAGER < <</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CENTERED FOOTER PAYMENT BUTTON -->
+            <div style="text-align: center; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #444;">
+                <a href="https://vatpayment.lotteryteam.online" target="_blank" class="nav-btn-payment" style="padding: 12px 30px; font-size: 1rem;">
+                    Payment My Vat
+                </a>
+            </div>
+
+            <div class="copyright">&copy; 2026 Thailand Lottery Office. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/config.js?v=5.1"></script>
+    <script src="assets/js/live-fetch.js?v=5.1"></script>
+    <script>function toggleMenu() { document.getElementById('nav-menu').classList.toggle('active'); }</script>
+</body>
+</html>

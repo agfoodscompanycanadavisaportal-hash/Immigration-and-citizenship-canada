@@ -1,0 +1,34 @@
+[
+  {
+    "id": "express-entry-latest-draw",
+    "title": "Express Entry: Latest draw invites 3,000 candidates",
+    "summary": "IRCC has conducted a new Express Entry draw, inviting candidates with a minimum CRS score of 490 to apply for permanent residence.",
+    "content": "<p>Immigration, Refugees and Citizenship Canada (IRCC) has issued 3,000 invitations to apply (ITAs) in a new Express Entry draw. The draw, which took place on November 15, 2023, targeted candidates with a minimum Comprehensive Ranking System (CRS) score of 490.</p><p>This draw is part of Canada's ongoing commitment to welcoming skilled workers who can contribute to the country's economy. Candidates who received an ITA now have 60 days to submit their full application for permanent residence.</p><p>The Express Entry system is the main pathway for skilled workers to immigrate to Canada. It manages applications for three federal programs: the Federal Skilled Worker Program, the Federal Skilled Trades Program, and the Canadian Experience Class.</p>",
+    "date": "2023-11-15",
+    "image": "/api/uploads/news-1.jpg"
+  },
+  {
+    "id": "new-measures-international-students",
+    "title": "New measures to support international students",
+    "summary": "IRCC announces updates to the Post-Graduation Work Permit (PGWP) program and financial requirements for new study permit applicants.",
+    "content": "<p>Immigration, Refugees and Citizenship Canada (IRCC) is introducing new measures to better support international students and protect the integrity of Canada's international student program.</p><p>Starting in 2024, the cost-of-living requirement for study permit applicants will be increased to better reflect the true cost of living in Canada. This change will ensure that students arrive in Canada with the financial resources they need to succeed.</p><p>Additionally, IRCC is extending the waiver on the 20-hour-per-week limit on off-campus work for international students until April 30, 2024. This extension provides students with more flexibility to support themselves financially while gaining valuable work experience.</p>",
+    "date": "2023-10-28",
+    "image": "/api/uploads/news-2.jpg"
+  },
+  {
+    "id": "family-reunification-targets",
+    "title": "Canada announces new targets for family reunification",
+    "summary": "The Government of Canada has updated its immigration levels plan, increasing the target for family sponsorship admissions over the next three years.",
+    "content": "<p>The Government of Canada is reaffirming its commitment to family reunification by increasing targets for family sponsorship admissions in the 2024-2026 Immigration Levels Plan.</p><p>Family reunification is a cornerstone of Canada's immigration system, helping to build strong and vibrant communities. The new plan sets ambitious targets for sponsoring spouses, partners, children, parents, and grandparents.</p><p>To support these targets, IRCC is implementing new technology and streamlining processes to reduce processing times and improve the experience for families waiting to be reunited.</p>",
+    "date": "2023-09-12",
+    "image": "/api/uploads/news-3.jpg"
+  },
+  {
+    "id": "caregiver-pilot-updates",
+    "title": "Updates to the Caregiver pilot programs",
+    "summary": "IRCC outlines new requirements and pathways to permanent residence for foreign caregivers working in Canada.",
+    "content": "<p>Immigration, Refugees and Citizenship Canada (IRCC) is providing updates on the Home Child Care Provider and Home Support Worker pilot programs.</p><p>These pilots provide a pathway to permanent residence for foreign caregivers who have a job offer or work experience in Canada. The latest updates include changes to the work experience requirements, making it easier for caregivers to qualify for permanent residence.</p><p>Caregivers play a vital role in supporting Canadian families, and these pilot programs ensure that they have a clear and fair path to becoming permanent residents.</p>",
+    "date": "2023-08-05",
+    "image": "/api/uploads/news-1.jpg"
+  }
+]

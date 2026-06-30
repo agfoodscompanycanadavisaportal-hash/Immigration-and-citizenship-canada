@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Dashboard - Thailand Lottery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;700&family=Inter:wght@400;600;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=5.1">
+    
+    <!-- Added for QR Code and High Resolution Image Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        .dash-body { background-color: #0f172a; color: #f8fafc; padding: 40px 0; min-height: 80vh; background-image: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%); }
+        .profile-center-card { background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; border-radius: 20px; padding: 40px 20px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; position: relative; overflow: hidden; }
+        .profile-center-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--accent-gold), var(--primary-emerald)); }
+        .avatar-container { position: relative; width: 120px; height: 120px; margin: 0 auto 15px; border-radius: 50%; border: 4px solid var(--accent-gold); overflow: hidden; cursor: pointer; }
+        .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; font-size: 0.8rem; padding: 5px 0; opacity: 0; transition: 0.3s; }
+        .avatar-container:hover .avatar-overlay { opacity: 1; }
+        .user-name { font-family: 'Merriweather', serif; font-size: clamp(1.5rem, 4vw, 2rem); color: var(--accent-gold); margin: 0 0 5px; }
+        .user-id { color: #94a3b8; font-family: 'Roboto Mono', monospace; font-size: 1rem; margin-bottom: 20px; }
+        .balance-display { font-size: 3rem; font-weight: 800; color: var(--primary-emerald); font-family: 'Roboto Mono', monospace; margin: 15px 0; }
+        .btn-add-balance { display: inline-block; background: linear-gradient(45deg, #10b981, #059669); color: white; padding: 12px 30px; border-radius: 50px; font-weight: bold; text-decoration: none; margin-bottom: 20px; border: 2px solid #34d399; }
+        
+        .currency-setup { background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 20px; border-radius: 10px; margin-bottom: 30px; text-align: center; }
+        .currency-select { width: 100%; max-width: 400px; padding: 15px; font-size: 1.1rem; background: #1e293b; color: white; border: 2px solid var(--accent-gold); border-radius: 8px; margin: 15px auto; display: block; }
+        .btn-lock { background: var(--accent-gold); color: #000; border: none; padding: 12px 30px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+
+        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 15px; padding: 25px; }
+        .dynamic-row { display: flex; gap: 10px; margin-bottom: 10px; background: #0f172a; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
+        .dynamic-row input { width: 100%; padding: 10px; background: transparent; border: none; color: var(--accent-gold); font-family: 'Roboto Mono', monospace; text-align: center; border-bottom: 1px solid #334155; font-size: 1.1rem; }
+        .btn-del { background: #ef4444; color: white; border: none; width: 35px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-generate { background: var(--primary-emerald); color: #fff; width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1.2rem; font-weight: 800; cursor: pointer; margin-top: 20px; }
+        .ticket-list { list-style: none; padding: 0; margin: 0; max-height: 300px; overflow-y: auto; }
+        .ticket-item { background: #0f172a; border: 1px solid #334155; padding: 15px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--accent-gold); }
+        .btn-view { background: #3b82f6; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+        .btn-download-list { background: #10b981; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; font-weight: bold; margin-left: 5px; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        .ticket-paper { background: #fff; color: #000; width: 100%; max-width: 600px; padding: 30px; border-radius: 10px; position: relative; }
+        .ticket-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .ticket-table th, .ticket-table td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        .close-modal { position: absolute; top: -15px; right: -15px; background: #ef4444; color: white; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+        
+        table.dep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+        table.dep-table th, table.dep-table td { padding: 10px; border-bottom: 1px solid #334155; }
+        table.dep-table th { background: #334155; }
+        @media (max-width: 768px) { .dash-grid { grid-template-columns: 1fr; } }
+
+        /* New styles for Receipt Header (Photo & QR) */
+        .receipt-header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .receipt-photo-box { width: 70px; height: 70px; border-radius: 8px; border: 2px solid #334155; overflow: hidden; flex-shrink: 0; }
+        .receipt-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .receipt-info { flex-grow: 1; padding: 0 15px; }
+        .receipt-qr-box { width: 70px; height: 70px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .btn-download-receipt { width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        .btn-download-receipt:hover { background: #219653; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area"><img src="assets/img/logo.png" alt="Logo" class="logo-img"> <div class="logo-text"><h1>Government Lottery</h1><span>THAILAND LOTTERY OFFICE</span></div></div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">> > HOME PAGE < <</a></li>
+                    <li><button onclick="logout()" style="background:transparent; color:#ef4444; border:none; font-weight:bold; cursor:pointer;">LOGOUT</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dash-body">
+        <div class="container">
+            <div class="profile-center-card">
+                <div class="avatar-container" onclick="document.getElementById('fileInput').click()">
+                    <img id="u_photo" src="assets/img/default-avatar.png" alt="Avatar">
+                    <div class="avatar-overlay">Edit</div>
+                    <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="uploadPhoto(this)">
+                </div>
+                <h2 class="user-name" id="u_name">Loading...</h2>
+                <div class="user-id">Gamer ID: <span id="u_id">---</span></div>
+                <a href="gamer-deposit.html" class="btn-add-balance">Add Account Balance</a>
+                <div class="balance-display"><span id="u_balance">0.00</span> <span id="u_currency_disp" style="font-size:1.2rem;color:#94a3b8;"></span></div>
+            </div>
+
+            <div id="currency-setup-box" class="currency-setup" style="display:none;">
+                <h2 style="color: #ef4444; margin-top:0;">⚠️ Select Your Currency</h2>
+                <p style="color: #f8fafc;">Please select your local currency carefully. <b>Cannot be changed later!</b></p>
+                <select id="currency_select" class="currency-select">
+                    <option value="">-- Choose Currency --</option>
+                    <option value="SAR">Saudi Arabia (SAR)</option>
+                    <option value="AED">United Arab Emirates (AED)</option>
+                    <option value="QAR">Qatar (QAR)</option>
+                    <option value="KWD">Kuwait (KWD)</option>
+                    <option value="OMR">Oman (OMR)</option>
+                    <option value="BHD">Bahrain (BHD)</option>
+                    <option value="BDT">Bangladesh (BDT)</option>
+                    <option value="MYR">Malaysia (MYR)</option>
+                    <option value="THB">Thailand (THB)</option>
+                </select>
+                <button class="btn-lock" onclick="lockCurrency()">Lock Currency Forever</button>
+            </div>
+
+            <div id="main-game-area" class="dash-grid" style="display:none;">
+                <div class="card">
+                    <h3 style="color:white; border-bottom:1px solid #334; padding-bottom:10px; margin-top:0;">Generate Ticket</h3>
+                    <div id="code-rows">
+                        <div class="dynamic-row">
+                            <input type="text" placeholder="Code (e.g. 563)" class="i-code" maxlength="6">
+                            <input type="number" placeholder="S.R Amt" class="i-sr" oninput="calcTotal()">
+                            <input type="number" placeholder="R.B Amt" class="i-rb" oninput="calcTotal()">
+                            <button class="btn-del" onclick="this.parentElement.remove(); calcTotal();">X</button>
+                        </div>
+                    </div>
+                    <button onclick="addRow()" style="background:transparent; color:var(--primary-emerald); border:1px dashed var(--primary-emerald); padding:10px; width:100%; cursor:pointer;">+ Add Code</button>
+                    <input type="text" id="t_total" value="0" readonly style="width:100%; padding:15px; font-size:1.8rem; color:var(--primary-emerald); text-align:center; background:#0f172a; border:2px solid var(--primary-emerald); font-weight:bold; margin-top:20px;">
+                    <button class="btn-generate" id="btnGen" onclick="buyTicket()">Confirm & Buy</button>
+                </div>
+
+                <div>
+                    <!-- Tickets -->
+                    <div class="card" style="margin-bottom:20px;">
+                        <h3 style="color:white; border-bottom:1px solid #334; padding-bottom:10px; margin-top:0;">My Tickets</h3>
+                        <ul class="ticket-list" id="ticketList"></ul>
+                    </div>
+                    <!-- Deposits -->
+                    <div class="card">
+                        <h3 style="color:white; border-bottom:1px solid #334; padding-bottom:10px; margin-top:0;">Deposit History</h3>
+                        <table class="dep-table">
+                            <thead><tr><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+                            <tbody id="depositList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Updated Ticket Modal -->
+    <div class="modal" id="ticketModal">
+        <div class="ticket-paper" id="ticketPaperContent">
+            <button class="close-modal" id="closeModalBtn" onclick="document.getElementById('ticketModal').style.display='none'">X</button>
+            
+            <div style="text-align: center; border-bottom: 2px dashed #ccc; padding-bottom: 10px; margin-bottom: 15px;">
+                <h2 style="margin:0; color:#e74c3c;">THAILAND <span style="color:#2980b9;">GOVERNMENT</span> <span style="color:#27ae60;">LOTTERY</span></h2>
+            </div>
+            
+            <!-- Dynamic Receipt Header -->
+            <div class="receipt-header">
+                <!-- User Photo -->
+                <div class="receipt-photo-box">
+                    <img id="m_receipt_photo" src="assets/img/default-avatar.png" alt="Gamer Photo">
+                </div>
+                <!-- User Information -->
+                <div class="receipt-info">
+                    <p style="margin:2px 0;"><b>Name:</b> <span id="m_name"></span></p>
+                    <p style="margin:2px 0;"><b>ID:</b> <span id="m_id"></span></p>
+                    <p style="margin:2px 0;"><b>Ticket No:</b> <span id="m_tkt"></span></p>
+                    <p style="margin:2px 0;"><b>Date:</b> <span id="m_date"></span></p>
+                </div>
+                <!-- Automatic QR Code -->
+                <div class="receipt-qr-box" id="m_qrcode"></div>
+            </div>
+
+            <table class="ticket-table">
+                <thead style="background:#f1f1f1;"><tr><th>CODE</th><th>S.R</th><th>R.B</th></tr></thead>
+                <tbody id="m_tbody"></tbody>
+                <tfoot><tr><td colspan="2" style="text-align:right; font-weight:bold;">Total Deducted:</td><td style="font-weight:bold; color:#27ae60;" id="m_total"></td></tr></tfoot>
+            </table>
+
+            <!-- Download Button -->
+            <button class="btn-download-receipt" id="downloadReceiptBtn" onclick="downloadReceiptImage()"><i class="fa-solid fa-download"></i> Download Full Receipt Image</button>
+        </div>
+    </div>
+
+    <footer><div class="container"><div class="copyright">&copy; 2026 Thailand Lottery Office.</div></div></footer>
+
+    <script>
+        let session = JSON.parse(sessionStorage.getItem('gamer_session'));
+        if(!session) window.location.href = 'gamer-login.html';
+        let currentUser = {};
+        let currentTicketId = "";
+
+        async function loadDashboard() {
+            // For testing without API, you can replace this with dummy data if needed
+            try {
+                const res = await fetch('api/user_api.php?action=get_user', { method: 'POST', body: JSON.stringify({id: session.id}) });
+                const data = await res.json();
+                if(data.status === 'success') {
+                    currentUser = data.user;
+                    document.getElementById('u_name').innerText = currentUser.name;
+                    document.getElementById('u_id').innerText = currentUser.id;
+                    document.getElementById('u_balance').innerText = currentUser.balance;
+                    if(currentUser.photo) {
+                        document.getElementById('u_photo').src = currentUser.photo;
+                    }
+                    
+                    if(currentUser.currency && currentUser.currency !== '') {
+                        document.getElementById('u_currency_disp').innerText = currentUser.currency;
+                        document.getElementById('currency-setup-box').style.display = 'none';
+                        document.getElementById('main-game-area').style.display = 'grid';
+                    } else {
+                        document.getElementById('currency-setup-box').style.display = 'block';
+                        document.getElementById('main-game-area').style.display = 'none';
+                    }
+
+                    // Tickets List Generation
+                    const tList = document.getElementById('ticketList');
+                    if(data.tickets.length > 0) {
+                        tList.innerHTML = data.tickets.map(t => 
+                            `<li class="ticket-item">
+                                <div>
+                                    <b style="color:var(--accent-gold); font-family:'Roboto Mono', monospace;">${t.ticket_id}</b><br>
+                                    <small style="color:#94a3b8">${t.date}</small>
+                                </div>
+                                <div style="text-align:right; display:flex; align-items:center; gap:5px;">
+                                    <div style="color:var(--primary-emerald); font-weight:bold; font-size:1.1rem; font-family:'Roboto Mono', monospace; margin-right:10px;">${t.total_amount} ${t.currency}</div>
+                                    <button class="btn-view" onclick='viewTicket(${JSON.stringify(t)})'>View</button>
+                                    <button class="btn-download-list" onclick='directDownload(${JSON.stringify(t)})'><i class="fa-solid fa-download"></i></button>
+                                </div>
+                            </li>`
+                        ).join('');
+                    } else { tList.innerHTML = '<li style="text-align:center; color:#94a3b8; padding:20px;">No tickets yet.</li>'; }
+
+                    // Deposits
+                    const dList = document.getElementById('depositList');
+                    if(data.deposits.length > 0) {
+                        dList.innerHTML = data.deposits.map(d => {
+                            let col = d.status === 'Approved' ? '#22c55e' : (d.status === 'Rejected' ? '#ef4444' : '#fbbf24');
+                            return `<tr><td>${d.date}</td><td>${d.method}</td><td>${d.amount}</td><td style="color:${col};font-weight:bold;">${d.status}</td></tr>`;
+                        }).join('');
+                    } else { dList.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#94a3b8;">No deposit history.</td></tr>'; }
+                }
+            } catch(e) { console.log("API not found, using dummy bypass for design preview."); }
+        }
+
+        async function lockCurrency() {
+            const cur = document.getElementById('currency_select').value;
+            if(!cur) return alert("Select a currency!");
+            if(confirm(`Lock account to ${cur}? Cannot be changed later.`)) {
+                const res = await fetch('api/user_api.php?action=set_currency', { method: 'POST', body: JSON.stringify({id: currentUser.id, currency: cur}) });
+                const result = await res.json();
+                if(result.status === 'success') loadDashboard();
+            }
+        }
+
+        function addRow() {
+            const r = document.createElement('div'); r.className = 'dynamic-row';
+            r.innerHTML = `<input type="text" placeholder="Code" class="i-code" maxlength="6"><input type="number" placeholder="S.R Amt" class="i-sr" oninput="calcTotal()"><input type="number" placeholder="R.B Amt" class="i-rb" oninput="calcTotal()"><button class="btn-del" onclick="this.parentElement.remove(); calcTotal();">X</button>`;
+            document.getElementById('code-rows').appendChild(r);
+        }
+
+        function calcTotal() {
+            let t = 0;
+            document.querySelectorAll('.dynamic-row').forEach(r => { t += (parseFloat(r.querySelector('.i-sr').value)||0) + (parseFloat(r.querySelector('.i-rb').value)||0); });
+            document.getElementById('t_total').value = t;
+        }
+
+        async function buyTicket() {
+            let total = parseFloat(document.getElementById('t_total').value);
+            if(total <= 0) return alert("Enter valid codes and amount!");
+            if(total > parseFloat(currentUser.balance)) return alert("Insufficient Balance! Please Add Account Balance.");
+            let codes = [];
+            document.querySelectorAll('.dynamic-row').forEach(r => {
+                let code = r.querySelector('.i-code').value;
+                if(code) codes.push({ code: code, sr: r.querySelector('.i-sr').value, rb: r.querySelector('.i-rb').value });
+            });
+            const payload = { user_id: currentUser.id, total_amount: total, currency: currentUser.currency, codes: codes };
+            const btn = document.getElementById('btnGen'); btn.innerText = "PROCESSING..."; btn.disabled = true;
+            const res = await fetch('api/user_api.php?action=buy_ticket', { method: 'POST', body: JSON.stringify(payload) });
+            const result = await res.json();
+            alert(result.message);
+            if(result.status === 'success') {
+                document.getElementById('t_total').value = '0';
+                document.getElementById('code-rows').innerHTML = '<div class="dynamic-row"><input type="text" placeholder="Code" class="i-code" maxlength="6"><input type="number" placeholder="S.R Amt" class="i-sr" oninput="calcTotal()"><input type="number" placeholder="R.B Amt" class="i-rb" oninput="calcTotal()"><button class="btn-del" onclick="this.parentElement.remove(); calcTotal();">X</button></div>';
+                loadDashboard();
+            }
+            btn.innerText = "Confirm & Buy"; btn.disabled = false;
+        }
+
+        // Updated View Ticket Function with Photo and QR code
+        function viewTicket(t) {
+            currentTicketId = t.ticket_id;
+            
+            // Set User Details
+            document.getElementById('m_name').innerText = currentUser.name; 
+            document.getElementById('m_id').innerText = currentUser.id;
+            document.getElementById('m_tkt').innerText = t.ticket_id; 
+            document.getElementById('m_date').innerText = t.date; 
+            document.getElementById('m_total').innerText = t.total_amount + ' ' + t.currency;
+            
+            // Set User Photo in Receipt
+            const profilePhoto = document.getElementById('u_photo').src;
+            document.getElementById('m_receipt_photo').src = profilePhoto;
+
+            // Generate QR Code dynamically
+            const qrContainer = document.getElementById('m_qrcode');
+            qrContainer.innerHTML = ""; // Clear old QR code
+            
+            let qrData = `Gamer Name: ${currentUser.name}\nID: ${currentUser.id}\nTicket No: ${t.ticket_id}\nDate: ${t.date}\nTotal Amount: ${t.total_amount} ${t.currency}`;
+            
+            new QRCode(qrContainer, {
+                text: qrData,
+                width: 70,
+                height: 70,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.L
+            });
+
+            // Set Table Data
+            let tb = ''; 
+            t.codes.forEach(c => { tb += `<tr><td><b>${c.code}</b></td><td>${c.sr||'-'}</td><td>${c.rb||'-'}</td></tr>`; });
+            document.getElementById('m_tbody').innerHTML = tb; 
+            
+            // Show Modal
+            document.getElementById('ticketModal').style.display = 'flex';
+        }
+
+        // New Direct Download Function from List
+        function directDownload(t) {
+            viewTicket(t); // Open Modal First so Canvas can read it
+            setTimeout(() => {
+                downloadReceiptImage().then(() => {
+                    document.getElementById('ticketModal').style.display = 'none'; // Auto hide after download
+                });
+            }, 500); // Allow 500ms for QR Code to fully render before taking screenshot
+        }
+
+        // High-Resolution Image Download logic using html2canvas
+        async function downloadReceiptImage() {
+            const paper = document.getElementById('ticketPaperContent');
+            const closeBtn = document.getElementById('closeModalBtn');
+            const downloadBtn = document.getElementById('downloadReceiptBtn');
+            
+            // Temporarily hide close and download buttons so they don't appear in the saved image
+            closeBtn.style.display = 'none';
+            downloadBtn.style.display = 'none';
+
+            try {
+                // html2canvas takes a snapshot of the modal div. scale: 3 ensures high resolution.
+                const canvas = await html2canvas(paper, {
+                    scale: 3, 
+                    useCORS: true, 
+                    backgroundColor: "#ffffff"
+                });
+
+                // Convert to Image and trigger download
+                const link = document.createElement('a');
+                link.download = `Lottery_Ticket_${currentTicketId}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+
+            } catch(err) {
+                console.error("Failed to download image", err);
+                alert("Sorry, failed to download image.");
+            }
+
+            // Restore buttons
+            closeBtn.style.display = 'block';
+            downloadBtn.style.display = 'block';
+        }
+
+        function uploadPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    const base64 = e.target.result;
+                    document.getElementById('u_photo').src = base64;
+                    await fetch('api/user_api.php?action=update_photo', { method: 'POST', body: JSON.stringify({ id: currentUser.id, photo: base64 }) });
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function logout() { sessionStorage.removeItem('gamer_session'); window.location.href = 'gamer-login.html'; }
+        
+        window.onload = loadDashboard;
+    </script>
+</body>
+</html>
